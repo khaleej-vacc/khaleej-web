@@ -16,7 +16,7 @@
 		<enhanced:img src={bgImage} alt="Background Image" class="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
 
 		<!-- Background Overlay -->
-		<div class="absolute inset-0 -z-10 bg-black/50"></div>
+		<div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
 
 		<div class="container mx-auto">
 			<div class="flex min-h-[40dvh] flex-col items-center justify-center">

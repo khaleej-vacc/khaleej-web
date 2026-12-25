@@ -16,7 +16,7 @@
 		<enhanced:img src={bgImage} alt="Background Image" class="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
 
 		<!-- Background Overlay -->
-		<div class="absolute inset-0 -z-10 bg-black/50"></div>
+		<div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
 
 		<div class="container mx-auto">
 			<div class="flex min-h-[40dvh] flex-col items-center justify-center">
@@ -32,32 +32,23 @@
 
 	<section class="bg-base-300 py-10">
 		<div class="container flex flex-col items-center">
+			{#if !data.user}
+				<div class="card card-body w-full items-center text-center">
+					<h2 class="text-xl font-bold">Login required</h2>
+					<p class="max-w-md">To keep feedback genuine, you need to log in with your VATSIM account before submitting controller feedback.</p>
+					<a href="/auth/login?redirect=/atc/feedback" data-sveltekit-reload class="btn btn-secondary mt-4">Login with VATSIM</a>
+				</div>
+			{:else}
 			<form method="POST" class="card card-body w-full" use:enhance>
 				<div class="form-control">
-					<label for="pilotName" class="label">
-						<span class="label-text">Your Name</span>
-					</label>
-
-					<input
-						type="text"
-						name="pilotName"
-						placeholder="Chesley Sullenberger"
-						class={cn('input input-bordered', { 'input-error': $errors.pilotName })}
-						bind:value={$form.pilotName}
-						{...$constraints.pilotName}
-					/>
+					<span class="label"><span class="label-text">Your Name</span></span>
+					<div class="input input-bordered flex items-center">{data.user?.name} ({data.user?.cid})</div>
 
 					<div class="label">
 						<span class="label-text-alt italic"
-							>NOTE: The pilot's name will remain anonymous and is collected solely for staff to verify the occurrence.</span
+							>NOTE: Your name is taken from your VATSIM login. It will remain anonymous and is collected solely for staff to verify the occurrence.</span
 						>
 					</div>
-
-					{#if $errors.pilotName}
-						<div class="label">
-							<span class="label-text-alt text-error">{$errors.pilotName}</span>
-						</div>
-					{/if}
 				</div>
 
 				<div class="form-control mt-4">
@@ -204,6 +195,7 @@
 					</button>
 				</div>
 			</form>
+			{/if}
 
 			{#if $message}
 				{#if $message.status == 'success'}

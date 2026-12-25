@@ -14,7 +14,7 @@
 		<enhanced:img src={bgImage} alt="Background Image" class="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
 
 		<!-- Background Overlay -->
-		<div class="absolute inset-0 -z-10 bg-black/50"></div>
+		<div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
 
 		<div class="container mx-auto">
 			<div class="flex min-h-[40dvh] flex-col items-center justify-center">
@@ -39,18 +39,17 @@
 						<div class="col flex flex-row flex-wrap items-center justify-center gap-8">
 							{#each members as member}
 								<!-- Card -->
-								<div class="card relative w-96 rounded-xl bg-opacity-80 p-6 shadow-xl">
-									<!-- Decorative Overlay -->
-									<div class="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-secondary opacity-50 shadow-inner"></div>
-
+								<div class="card w-96 rounded-xl border border-base-content/10 bg-base-100 p-6 transition-colors hover:border-secondary/40">
 									<div class="card-body relative items-center text-center">
 										<h2 class="card-title text-2xl font-bold">{member.name}</h2>
 										<span>• {member.short_title} •<br />{member.long_title}</span>
-										<a
-											href="mailto:{member.email}"
-											class={cn('btn btn-secondary mt-4 w-full shadow-lg', { 'btn-disabled': !member.active })}>Contact</a
-										>
-										<code class="rounded bg-base-100 px-1 text-sm">{member.email}</code>
+										{#if member.email}
+											<a
+												href="mailto:{member.email}"
+												class={cn('btn btn-secondary mt-4 w-full', { 'btn-disabled': member.active === false })}>Contact</a
+											>
+											<code class="rounded bg-base-200 px-1.5 py-0.5 text-sm">{member.email}</code>
+										{/if}
 									</div>
 								</div>
 							{/each}

@@ -8,17 +8,12 @@
 
 <div class="flex w-full flex-col items-center gap-10">
 	{#each events as event}
-		<div class="card w-[80vw] bg-base-100 shadow-xl 2xl:card-side 2xl:w-[60vw]">
+		<div class="card w-[80vw] overflow-hidden border border-base-content/10 bg-base-100 transition-colors hover:border-secondary/40 2xl:card-side 2xl:w-[60vw]">
 			<figure class="h-auto w-full 2xl:w-2/5">
-				<img src={event.banner} alt="Event Banner" class="h-full w-full object-fill" />
+				<img src={event.banner} alt="Event Banner" class="h-full w-full object-cover" />
 			</figure>
 
-			<div class="card-body relative w-full justify-between gap-10 rounded-xl bg-opacity-80 shadow-xl 2xl:w-3/5">
-				<!-- Decorative Overlay -->
-				<div
-					class="absolute inset-0 rounded-b-xl bg-gradient-to-br from-white to-secondary opacity-50 shadow-inner 2xl:rounded-b-none 2xl:rounded-r-xl"
-				></div>
-
+			<div class="card-body w-full justify-between gap-10 2xl:w-3/5">
 				<div class="relative flex flex-col gap-1">
 					<h2 class="card-title text-base lg:text-xl">{event.name}<span class="badge badge-neutral text-xs">{event.type}</span></h2>
 					<p class="text-sm sm:text-base">{event.short_description}</p>

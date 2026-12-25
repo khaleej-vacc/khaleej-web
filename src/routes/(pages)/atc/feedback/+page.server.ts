@@ -8,11 +8,11 @@ import { zod } from 'sveltekit-superforms/adapters';
 import { z } from 'zod';
 
 import { transporter } from '$lib/server/mailer';
+import { escapeHtml } from '$lib/server/escape';
 
 const limiter = new RateLimiter({ IPUA: [1, 'm'] });
 
 const feedbackFormSchema = z.object({
-	pilotName: z.string().min(1, 'Required.'),
 	pilotCallsign: z.string().min(1, 'Required.'),
 	interactionDate: z.date(),
 	atcName: z.string().min(1, 'Required.'),
@@ -29,6 +29,10 @@ export const load: PageServerLoad = async () => {
 export const actions: Actions = {
 	default: async (event) => {
 		const form = await superValidate(event.request, zod(feedbackFormSchema));
+
+		// Feedback can only be submitted by members logged in with VATSIM Connect
+		const user = event.locals.user;
+		if (!user) return message(form, { status: 'error', text: 'You must be logged in with VATSIM to submit feedback.' }, { status: 401 });
 
 		if (!form.valid) return fail(400, { form });
 		if (await limiter.isLimited(event)) return message(form, { status: 'error', text: 'Too many requests! Try again after a few minutes.' });
@@ -48,14 +52,15 @@ export const actions: Actions = {
 		            <div style="background-color: #ffffff; border-radius: 5px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); padding: 20px; max-width: 600px; margin: auto;">
 		                <h2 style="color: #333">ATC Feedback Form Submission</h2>
 
-		                <p style="color: #555"><strong>Pilot Name:</strong> ${form.data.pilotName}</p>
-                        <p style="color: #555"><strong>Pilot Callsign:</strong> ${form.data.pilotCallsign}</p>
+		                <p style="color: #555"><strong>Pilot Name:</strong> ${escapeHtml(user.name)}</p>
+                        <p style="color: #555"><strong>Pilot CID:</strong> ${escapeHtml(user.cid)}</p>
+                        <p style="color: #555"><strong>Pilot Callsign:</strong> ${escapeHtml(form.data.pilotCallsign)}</p>
 		                <p style="color: #555"><strong>Interaction Date:</strong> ${form.data.interactionDate.toLocaleDateString()}</p>
-		                <p style="color: #555"><strong>ATC Name:</strong> ${form.data.atcName}</p>
-                        <p style="color: #555"><strong>ATC Callsign:</strong> ${form.data.atcCallsign}</p>
-                        <p style="color: #555"><strong>Rating (0-100):</strong> ${form.data.rating}</p>
+		                <p style="color: #555"><strong>ATC Name:</strong> ${escapeHtml(form.data.atcName)}</p>
+                        <p style="color: #555"><strong>ATC Callsign:</strong> ${escapeHtml(form.data.atcCallsign)}</p>
+                        <p style="color: #555"><strong>Rating (0-100):</strong> ${escapeHtml(form.data.rating)}</p>
 		                <p style="color: #555"><strong>Feedback:</strong></p>
-		                <p style="color: #555">${form.data.feedback}</p>
+		                <p style="color: #555; white-space: pre-wrap">${escapeHtml(form.data.feedback)}</p>
 
 		                <div style="margin-top: 20px; font-size: 12px; color: #aaa">
 		                    <p>Submitted on ${time.toLocaleString()} | IP: ${event.getClientAddress()}</p>

@@ -3,11 +3,13 @@
 	import type { PageProps } from './$types';
 
 	import Events from '$lib/components/Events.svelte';
+	import { formatHours } from '$lib/activity';
 
 	import bgImage from '$lib/assets/images/bg.png?enhanced';
 	import vatsimLogo from '$lib/assets/images/partners/vatsim.png?enhanced';
 	import hawkskullzLogo from '$lib/assets/images/partners/hawkskullz.png?enhanced';
 	import gulfSkiesLogo from '$lib/assets/images/partners/gulfskies.png?enhanced';
+	import bgVideo from '$lib/assets/images/atc.mp4';
 
 	let { data }: PageProps = $props();
 
@@ -180,185 +182,186 @@
 	/>
 </svelte:head>
 
+{#snippet sectionHeader(title: string)}
+	<div class="border-b border-base-content/10 pb-4">
+		<h2 class="text-2xl font-semibold md:text-3xl">{title}</h2>
+	</div>
+{/snippet}
+
 <main class="flex flex-col font-ubuntu">
 	<!-- Hero -->
-	<section
-		class="relative isolate min-h-dvh overflow-hidden bg-cover bg-center bg-no-repeat"
-	>
-		<enhanced:img
-			src={bgImage}
-			alt="Background Image"
+	<section class="relative isolate flex min-h-dvh flex-col overflow-hidden">
+		<!-- Background Video -->
+		<video
+			src={bgVideo}
+			autoplay
+			muted
+			loop
+			playsinline
 			class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-		/>
-
-		<div class="absolute inset-0 -z-10 bg-black/50"></div>
-
-		<div class="container mx-auto px-5">
-			<div class="flex min-h-dvh flex-col justify-center">
-				<h2 class="text-2xl md:text-4xl">
-					Welcome to the
-				</h2>
-
-				<h1
-					class="mt-1 text-5xl font-bold text-secondary md:text-7xl"
-				>
-					Khaleej vACC
-				</h1>
-
-				<p class="mt-2 max-w-lg">
-					Explore the virtual skies of Bahrain and Qatar with
-					Khaleej vACC on VATSIM. Experience realistic air traffic
-					control and piloting with our community.
-				</p>
-			</div>
-		</div>
+		></video>
 
 		<div
-			class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-base-300"
+			class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-base-300"
 		></div>
+
+		<div class="container mx-auto flex flex-1 flex-col justify-center px-5 py-24">
+			<p class="text-lg text-base-content/80 drop-shadow md:text-2xl">
+				Welcome to the
+			</p>
+
+			<h1
+				class="mt-1 text-5xl font-bold tracking-tight text-secondary drop-shadow-lg md:text-7xl"
+			>
+				Khaleej vACC
+			</h1>
+
+			<p class="mt-4 max-w-lg text-base-content/80 drop-shadow">
+				Explore the virtual skies of Bahrain and Qatar with Khaleej vACC on
+				VATSIM. Experience realistic air traffic control and piloting with
+				our community.
+			</p>
+
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a href="/join" class="btn btn-secondary">Join Us</a>
+				<a href="/events" class="btn btn-outline border-white/40 text-white hover:border-white hover:bg-white hover:text-black">
+					View Events
+				</a>
+			</div>
+		</div>
 	</section>
 
 	<!-- Active Controllers -->
-	<section class="bg-base-300 pt-0 pb-10">
-		<div class="container mx-auto px-5">
-			<div class="flex flex-col gap-10">
-				<div
-					class="divider divider-secondary text-4xl before:bg-opacity-50 after:bg-opacity-50"
-				>
-					Active Controllers
-				</div>
+	<section class="bg-base-300 py-16 md:py-20">
+		<div class="container mx-auto flex flex-col gap-8 px-5">
+			{@render sectionHeader('Activity')}
 
-				{#if !controllersLoaded}
-					<p class="py-6 text-center text-base-content/60">
-						{controllersError
-							? 'Controller data is temporarily unavailable. Retrying shortly.'
-							: 'Loading active controllers...'}
-					</p>
-				{:else if controllers.length === 0}
-					<p class="py-6 text-center">
-						There are currently no active controllers online.
-					</p>
-				{:else}
-					<div
-						class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-					>
-						{#each controllers as controller (controller.callsign)}
+			{#if data.monthHours}
+				<div
+					class="rounded-xl border border-base-content/10 bg-base-100 p-6 sm:p-8"
+				>
+					<div>
+						<p
+							class="text-xs font-medium tracking-wider text-base-content/60 uppercase"
+						>
+							Hours controlled in {data.monthHours.month}
+						</p>
+
+						<p
+							class="mt-1 text-5xl font-bold text-secondary tabular-nums"
+						>
+							{formatHours(data.monthHours.total)}
+						</p>
+					</div>
+
+				</div>
+			{/if}
+
+
+			{#if !controllersLoaded}
+				<p class="py-6 text-center text-base-content/60">
+					{controllersError
+						? 'Controller data is temporarily unavailable. Retrying shortly.'
+						: 'Loading active controllers...'}
+				</p>
+			{:else if controllers.length === 0}
+				<p class="py-6 text-center text-base-content/60">
+					There are currently no active controllers online.
+				</p>
+			{:else}
+				<ul
+					class="divide-y divide-base-content/10 overflow-hidden rounded-xl border border-base-content/10 bg-base-100"
+				>
+					{#each controllers as controller (controller.callsign)}
+						<li>
 							<a
 								href={`http://stats.vatsim.net/stats/${controller.cid}`}
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label={`View VATSIM statistics for ${controller.callsign}`}
-								class="block rounded-lg border border-base-content/10 bg-base-100 p-5 transition-colors hover:border-base-content/25 hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+								class="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-base-200"
 							>
-								<div
-									class="flex items-start justify-between gap-3"
-								>
-									<div class="min-w-0">
-										<h3
-											class="break-words text-lg font-bold tracking-wide"
-										>
-											{controller.callsign}
-										</h3>
+								<div class="min-w-0 flex-1">
+									<p class="font-semibold tracking-wide break-words">
+										{controller.callsign}
+									</p>
 
-										<p
-											class="mt-0.5 text-sm text-base-content/60"
-										>
-											{stationNames[controller.callsign] ??
-												getFacilityName(controller.facility)}
-										</p>
-									</div>
-
-									<span class="shrink-0 text-xs text-base-content/60 tabular-nums">
-										{getTimeOnline(controller.logon_time)} online
-									</span>
+									<p class="truncate text-sm text-base-content/60">
+										{stationNames[controller.callsign] ??
+											getFacilityName(controller.facility)}
+									</p>
 								</div>
 
-								<p
-									class="mt-3 text-2xl font-semibold tabular-nums"
-								>
+								<p class="font-semibold text-secondary tabular-nums">
 									{controller.frequency}
-									<span
-										class="text-sm font-normal text-base-content/50"
-									>
-										MHz
-									</span>
+									<span class="text-sm font-normal text-base-content/50">MHz</span>
+								</p>
+
+								<p
+									class="hidden w-24 text-right text-sm text-base-content/60 tabular-nums sm:block"
+								>
+									{getTimeOnline(controller.logon_time)}
 								</p>
 							</a>
-						{/each}
-					</div>
-				{/if}
-			</div>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 		</div>
 	</section>
 
 	<!-- Upcoming Events -->
-	<section class="bg-base-300 pt-0 pb-10">
-		<div class="container mx-auto px-5">
-			<div class="flex flex-col gap-10">
-				<div
-					class="divider divider-secondary text-4xl before:bg-opacity-50 after:bg-opacity-50"
-				>
-					Upcoming Events
-				</div>
+	<section class="bg-base-300 pb-16 md:pb-20">
+		<div class="container mx-auto flex flex-col gap-8 px-5">
+			{@render sectionHeader('Upcoming Events')}
 
-				{#if data.events}
-					<Events events={data.events} />
-				{:else}
-					<p class="text-center">
-						There are currently no upcoming events.
-					</p>
-				{/if}
-			</div>
+			{#if data.events && data.events.length > 0}
+				<Events events={data.events} />
+			{:else}
+				<p class="py-6 text-center text-base-content/60">
+					There are currently no upcoming events.
+				</p>
+			{/if}
 		</div>
 	</section>
 
 	<!-- Our Partners -->
-	<section class="bg-base-300 pb-10">
-		<div class="container mx-auto px-5">
-			<div class="flex flex-col gap-10">
-				<div
-					class="divider divider-secondary text-4xl before:bg-opacity-50 after:bg-opacity-50"
-				>
-					Our Partners
-				</div>
+	<section class="border-t border-base-content/10 bg-base-300 py-16">
+		<div class="container mx-auto flex flex-col gap-8 px-5">
+			{@render sectionHeader('Our Partners')}
 
-				<div
-					class="flex flex-wrap items-center justify-center gap-10"
+			<div
+				class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-80"
+			>
+				<a
+					href="https://vatsim.net/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="VATSIM"
+					class="transition-opacity hover:opacity-60"
 				>
-					<a
-						href="https://vatsim.net/"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="VATSIM"
-						class="transition-opacity hover:opacity-50"
-					>
-						<enhanced:img
-							src={vatsimLogo}
-							alt="VATSIM"
-							class="h-28 w-auto"
-						/>
-					</a>
+					<enhanced:img src={vatsimLogo} alt="VATSIM" class="h-20 w-auto" />
+				</a>
 
+				<enhanced:img
+					src={hawkskullzLogo}
+					alt="Hawkskullz"
+					class="h-28 w-auto"
+				/>
+
+				<a
+					href="https://www.gulfskiesvirtual.org/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Gulf Skies Virtual Airlines"
+					class="transition-opacity hover:opacity-60"
+				>
 					<enhanced:img
-						src={hawkskullzLogo}
-						alt="Hawkskullz"
-						class="h-40 w-auto"
+						src={gulfSkiesLogo}
+						alt="Gulf Skies Virtual Airlines"
+						class="h-16 w-auto"
 					/>
-
-					<a
-						href="https://www.gulfskiesvirtual.org/"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="Gulf Skies Virtual Airlines"
-						class="transition-opacity hover:opacity-50"
-					>
-						<enhanced:img
-							src={gulfSkiesLogo}
-							alt="Gulf Skies Virtual Airlines"
-							class="h-24 w-auto"
-						/>
-					</a>
-				</div>
+				</a>
 			</div>
 		</div>
 	</section>

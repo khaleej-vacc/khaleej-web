@@ -8,6 +8,7 @@ import { zod } from 'sveltekit-superforms/adapters';
 import { z } from 'zod';
 
 import { transporter } from '$lib/server/mailer';
+import { escapeHtml } from '$lib/server/escape';
 
 const limiter = new RateLimiter({ IPUA: [1, 'm'] });
 
@@ -46,11 +47,11 @@ export const actions: Actions = {
 		            <div style="background-color: #ffffff; border-radius: 5px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); padding: 20px; max-width: 600px; margin: auto;">
 		                <h2 style="color: #333">Contact Form Submission</h2>
 
-		                <p style="color: #555"><strong>Name:</strong> ${form.data.name}</p>
-		                <p style="color: #555"><strong>VATSIM CID:</strong> ${form.data.vatsimCid}</p>
-		                <p style="color: #555"><strong>Email:</strong> ${form.data.email}</p>
+		                <p style="color: #555"><strong>Name:</strong> ${escapeHtml(form.data.name)}</p>
+		                <p style="color: #555"><strong>VATSIM CID:</strong> ${escapeHtml(form.data.vatsimCid)}</p>
+		                <p style="color: #555"><strong>Email:</strong> ${escapeHtml(form.data.email)}</p>
 		                <p style="color: #555"><strong>Message:</strong></p>
-		                <p style="color: #555">${form.data.message}</p>
+		                <p style="color: #555; white-space: pre-wrap">${escapeHtml(form.data.message)}</p>
 
 		                <div style="margin-top: 20px; font-size: 12px; color: #aaa">
 		                    <p>Submitted on ${time.toLocaleString()} | IP: ${event.getClientAddress()}</p>

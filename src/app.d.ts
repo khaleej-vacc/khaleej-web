@@ -3,8 +3,13 @@
 declare global {
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
+		interface Locals {
+			user: import('$lib/types').SessionUser | null;
+			approved: boolean;
+		}
+		interface PageData {
+			user: import('$lib/types').SessionUser | null;
+		}
 		// interface PageState {}
 		// interface Platform {}
 		namespace Superforms {

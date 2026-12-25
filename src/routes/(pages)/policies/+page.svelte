@@ -11,7 +11,7 @@
 		<enhanced:img src={bgImage} alt="Background Image" class="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
 
 		<!-- Background Overlay -->
-		<div class="absolute inset-0 -z-10 bg-black/50"></div>
+		<div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
 
 		<div class="container mx-auto">
 			<div class="flex min-h-[40dvh] flex-col items-center justify-center">
@@ -27,10 +27,7 @@
 
 	<section class="bg-base-300 py-10">
 		<div class="container flex min-h-[40vh] flex-col items-center justify-center gap-8">
-			<div class="card relative w-full flex-row rounded-xl bg-opacity-80 p-6 shadow-xl">
-				<!-- Decorative Overlay -->
-				<div class="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-secondary opacity-50 shadow-inner"></div>
-
+			<div class="card w-full flex-row rounded-xl border border-base-content/10 bg-base-100 p-6">
 				<!-- Content -->
 				<div class="relative flex w-full flex-col justify-between gap-4 md:flex-row">
 					<h2 class="card-title text-2xl font-bold"><BookText size={24} /> Khaleej Data Protection & Handling Policy</h2>
@@ -39,15 +36,12 @@
 					<a
 						target="_blank"
 						href="https://cdn.khaleejvacc.net/Khaleej%20vACC%20Data%20Protection%20&%20Handling%20Policy.pdf"
-						class="btn btn-secondary shadow-lg"><ExternalLink size={20} /> View</a
+						class="btn btn-secondary"><ExternalLink size={20} /> View</a
 					>
 				</div>
 			</div>
 
-			<div class="card relative w-full flex-row rounded-xl bg-opacity-80 p-6 shadow-xl">
-				<!-- Decorative Overlay -->
-				<div class="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-secondary opacity-50 shadow-inner"></div>
-
+			<div class="card w-full flex-row rounded-xl border border-base-content/10 bg-base-100 p-6">
 				<!-- Content -->
 				<div class="relative flex w-full flex-col justify-between gap-4 md:flex-row">
 					<h2 class="card-title text-2xl font-bold"><BookText size={24} /> Khaleej vACC Code of Conduct</h2>
@@ -56,15 +50,12 @@
 					<a
                         target="_blank"
 						href="https://cdn.khaleejvacc.net/Khaleej%20vACC%20Code%20of%20Conduct.pdf"
-						class="btn btn-secondary shadow-lg"><ExternalLink size={20} /> View</a
+						class="btn btn-secondary"><ExternalLink size={20} /> View</a
 					>
 				</div>
 			</div>
 
-			<div class="card relative w-full flex-row rounded-xl bg-opacity-80 p-6 shadow-xl">
-				<!-- Decorative Overlay -->
-				<div class="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-secondary opacity-50 shadow-inner"></div>
-
+			<div class="card w-full flex-row rounded-xl border border-base-content/10 bg-base-100 p-6">
 				<!-- Content -->
 				<div class="relative flex w-full flex-col justify-between gap-4 md:flex-row">
 					<h2 class="card-title text-2xl font-bold"><BookText size={24} /> Khaleej vACC ATC Policy</h2>
@@ -73,15 +64,12 @@
 					<a
                         target="_blank"
 						href="https://cdn.khaleejvacc.net/Khaleej%20vACC%20ATC%20Policy.pdf"
-						class="btn btn-secondary shadow-lg"><ExternalLink size={20} /> View</a
+						class="btn btn-secondary"><ExternalLink size={20} /> View</a
 					>
 				</div>
 			</div>
 
-			<div class="card relative w-full flex-row rounded-xl bg-opacity-80 p-6 shadow-xl">
-				<!-- Decorative Overlay -->
-				<div class="absolute inset-0 rounded-xl bg-gradient-to-br from-white to-secondary opacity-50 shadow-inner"></div>
-
+			<div class="card w-full flex-row rounded-xl border border-base-content/10 bg-base-100 p-6">
 				<!-- Content -->
 				<div class="relative flex w-full flex-col justify-between gap-4 md:flex-row">
 					<h2 class="card-title text-2xl font-bold"><BookText size={24} /> Controlling Software Installation Guide</h2>
@@ -90,7 +78,7 @@
 					<a
                         target="_blank"
 						href="https://cdn.khaleejvacc.net/Controlling%20Software%20Installation%20Guide.pdf"
-						class="btn btn-secondary shadow-lg"><ExternalLink size={20} /> View</a
+						class="btn btn-secondary"><ExternalLink size={20} /> View</a
 					>
 				</div>
 			</div>

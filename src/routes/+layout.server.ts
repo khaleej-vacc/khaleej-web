@@ -3,7 +3,9 @@ import type { VatsimEvent } from '$lib/types';
 
 import { VATSIM_HOSTNAME } from '$env/static/private';
 
-export const load: LayoutServerLoad = async ({ fetch, url }) => {
+import { getMemberAccess } from '$lib/server/access';
+
+export const load: LayoutServerLoad = async ({ fetch, url, locals }) => {
 	const api = new URL('https://' + VATSIM_HOSTNAME);
 
 	let events: VatsimEvent[] | null = null;
@@ -21,5 +23,8 @@ export const load: LayoutServerLoad = async ({ fetch, url }) => {
 		console.error(err);
 	}
 
-	return { events };
+	// What the logged-in member may do, from MENA HQ's roster and staff lists
+	const { approved } = locals.user ? await getMemberAccess(fetch, locals.user.cid) : { approved: false };
+
+	return { events, user: locals.user, approved };
 };

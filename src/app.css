@@ -2,10 +2,45 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&family=Inter:wght@100..900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@layer base {
+	html {
+		color-scheme: dark;
+		scroll-behavior: smooth;
+	}
 
-body {
-	@apply bg-base-300;
-	@apply text-base-content;
-	@apply font-quicksand;
+	body {
+		@apply bg-base-300 font-sans text-base-content antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	::selection {
+		@apply bg-secondary text-secondary-content;
+	}
+
+	:focus-visible {
+		@apply outline outline-2 outline-offset-2 outline-secondary;
+	}
+
+	.table thead th {
+		@apply text-xs font-medium uppercase tracking-wider text-base-content/60;
+	}
+
+	.table tbody tr {
+		@apply transition-colors;
+	}
+
+	.table tbody tr:hover td {
+		@apply bg-base-content/5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
 }
